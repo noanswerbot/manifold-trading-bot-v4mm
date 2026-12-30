@@ -32,7 +32,7 @@ jobs:
           MANIFOLD_API_KEY: ${{ secrets.MANIFOLD_API_KEY }}
           DRY_RUN: "0"
           PYTHONUNBUFFERED: "1"
-          SCAN_LIMIT: "1000"
+          SCAN_LIMIT: "1500"
           MAX_ACTIVE_MARKETS: "28"
           MAX_BET_MANA: "13.3"
           MM_MAX_ORDER_AMOUNT: "14.3"
