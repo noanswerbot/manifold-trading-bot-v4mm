@@ -30,7 +30,7 @@ jobs:
       - name: Run MM Lean v4 cycle
         env:
           MANIFOLD_API_KEY: ${{ secrets.MANIFOLD_API_KEY }}
-          DRY_RUN: "1" # change to "0" when ready for live orders
+          DRY_RUN: "0" # change to "0" when ready for live orders
           PYTHONUNBUFFERED: "1"
           SCAN_LIMIT: "1000"
           MAX_ACTIVE_MARKETS: "20"
