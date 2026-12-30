@@ -135,15 +135,17 @@ def api_request(
 def fetch_paginated_markets(limit_total: int = SCAN_LIMIT) -> list[dict[str, Any]]:
     results: list[dict[str, Any]] = []
     seen: set[str] = set()
-    before: str | None = None
+    offset = 0
     while len(results) < limit_total:
         page_lim = min(100, limit_total - len(results))
         params: dict[str, Any] = {
-            "term": "", "sort": "last-bet-time", "contractType": "BINARY",
-            "filter": "open", "limit": page_lim,
+            "term": "",
+            "sort": "liquidity",
+            "contractType": "BINARY",
+            "filter": "open",
+            "limit": page_lim,
+            "offset": offset,
         }
-        if before:
-            params["before"] = before
         page = api_request("GET", "/v0/search-markets", params=params)
         if not isinstance(page, list) or not page:
             break
@@ -154,10 +156,11 @@ def fetch_paginated_markets(limit_total: int = SCAN_LIMIT) -> list[dict[str, Any
                 seen.add(mid)
                 results.append(m)
                 added += 1
-        before = str(page[-1].get("id") or "")
-        if not before or len(page) < page_lim or added == 0:
+        if len(page) < page_lim or added == 0:
             break
+        offset += len(page)
     return results
+
 
 
 def is_excluded_by_keywords(question: str) -> bool:
