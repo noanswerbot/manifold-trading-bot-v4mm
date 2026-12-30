@@ -1,5 +1,5 @@
-# NOTE: Keep this repo PUBLIC for unlimited free GitHub Actions minutes.
-name: Manifold Limit MM Bot v4 (Lean v4)
+# Public GitHub repo triggered every 15 min via cron-job.org (workflow_dispatch).
+name: Manifold Limit MM Bot Lean v4
 
 on:
   workflow_dispatch:
@@ -30,25 +30,25 @@ jobs:
       - name: Run MM Lean v4 cycle
         env:
           MANIFOLD_API_KEY: ${{ secrets.MANIFOLD_API_KEY }}
-          DRY_RUN: "0" # change to "0" when ready for live orders
+          DRY_RUN: "0"
           PYTHONUNBUFFERED: "1"
-          SCAN_LIMIT: "1000"
-          MAX_ACTIVE_MARKETS: "20"
-          MAX_BET_MANA: "10.0"
-          MM_MAX_ORDER_AMOUNT: "11.0"
-          MAX_NET_INVENTORY_MANA: "10.0"
+          SCAN_LIMIT: "1500"
+          MAX_ACTIVE_MARKETS: "28"
+          MAX_BET_MANA: "13.3"
+          MM_MAX_ORDER_AMOUNT: "14.3"
+          MAX_NET_INVENTORY_MANA: "13.3"
           COLLISION_POS_SKIP_MANA: "15.0"
-          MAX_TOTAL_EXPOSURE: "260.0"
+          MAX_TOTAL_EXPOSURE: "750.0"
           DYNAMIC_SPREAD: "1"
           SPREAD_CALM: "0.065"
           SPREAD_MID: "0.080"
           SPREAD_HIGH: "0.110"
           MAX_RECENT_JUMP: "0.035"
-          AS_SKEW_STRENGTH: "0.025"
+          AS_SKEW_STRENGTH: "0.030"
           UNWIND_SPREAD_BONUS: "0.020"
           STALE_UNWIND_BONUS: "0.005"
-          STALE_HOLD_HOURS: "18.0"
-          CLOSE_BOOST_MULT: "1.25"
+          STALE_HOLD_HOURS: "12.0"
+          CLOSE_BOOST_MULT: "1.35"
           LIQ_SPREAD_ADJ: "0.008"
           TOXIC_COOLDOWN_HOURS: "24.0"
           TOXIC_CB_THRESHOLD_PCT: "15.0"
@@ -66,6 +66,6 @@ jobs:
           MIN_CLOSE_DAYS: "7.0"
           VOL_LOOKBACK_BETS: "20"
           VOL_LOOKBACK_HOURS: "12.0"
-          ORDER_TTL_MIN: "25"
+          ORDER_TTL_MIN: "45"
           REQUEST_MIN_INTERVAL_S: "0.18"
         run: python3 -u manifold_mm_bot.py
