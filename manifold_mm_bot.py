@@ -132,34 +132,71 @@ def api_request(
         raise RuntimeError(f"HTTP {e.code} on {method} {path}: {err_body}") from e
 
 
-def fetch_paginated_markets(limit_total: int = SCAN_LIMIT) -> list[dict[str, Any]]:
-    results: list[dict[str, Any]] = []
-    seen: set[str] = set()
+def fetch_paginated_markets(scan_limit):
+    markets = []
+    seen = set()
+    page_size = 100
+
+    # Pass 1: top liquidity markets (Manifold caps offset at <= 1000)
+    liq_target = min(scan_limit, 1000)
     offset = 0
-    while len(results) < limit_total:
-        page_lim = min(100, limit_total - len(results))
-        params: dict[str, Any] = {
-            "term": "",
-            "sort": "liquidity",
-            "contractType": "BINARY",
+    while offset < liq_target:
+        limit = min(page_size, liq_target - offset)
+        params = {
             "filter": "open",
-            "limit": page_lim,
+            "contractType": "BINARY",
+            "sort": "liquidity",
+            "limit": limit,
             "offset": offset,
         }
         page = api_request("GET", "/v0/search-markets", params=params)
         if not isinstance(page, list) or not page:
             break
-        added = 0
         for m in page:
-            mid = str(m.get("id") or "")
+            mid = m.get("id")
             if mid and mid not in seen:
                 seen.add(mid)
-                results.append(m)
-                added += 1
-        if len(page) < page_lim or added == 0:
+                markets.append(m)
+        if len(page) < limit:
             break
         offset += len(page)
-    return results
+
+    # Pass 2: deeper scan past 1,000 using sort=newest + beforeTime cursor
+    before_time = None
+    max_extra_pages = 15
+    pages_used = 0
+    while len(markets) < scan_limit and pages_used < max_extra_pages:
+        params = {
+            "filter": "open",
+            "contractType": "BINARY",
+            "sort": "newest",
+            "limit": page_size,
+        }
+        if before_time is not None:
+            params["beforeTime"] = before_time
+        page = api_request("GET", "/v0/search-markets", params=params)
+        if not isinstance(page, list) or not page:
+            break
+        added = 0
+        oldest = None
+        for m in page:
+            ct = m.get("createdTime")
+            if ct is not None and (oldest is None or ct < oldest):
+                oldest = ct
+            mid = m.get("id")
+            if mid and mid not in seen:
+                seen.add(mid)
+                markets.append(m)
+                added += 1
+        pages_used += 1
+        if len(page) < page_size or oldest is None or (before_time is not None and oldest >= before_time):
+            break
+        before_time = oldest
+        if added == 0 and pages_used >= 3:
+            continue
+
+    return markets[:scan_limit]
+
 
 
 
