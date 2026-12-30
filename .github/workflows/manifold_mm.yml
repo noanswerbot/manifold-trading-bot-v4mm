@@ -1,9 +1,7 @@
-# NOTE: Place in a PUBLIC GitHub repo for unlimited free GitHub Actions minutes.
+# NOTE: Keep this repo PUBLIC for unlimited free GitHub Actions minutes.
 name: Manifold Limit MM Bot v4 (Lean v4)
 
 on:
-  schedule:
-    - cron: "*/15 * * * *"
   workflow_dispatch:
 
 permissions:
@@ -15,7 +13,7 @@ concurrency:
 
 jobs:
   mm-cycle:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
       - name: Checkout repository
@@ -32,7 +30,7 @@ jobs:
       - name: Run MM Lean v4 cycle
         env:
           MANIFOLD_API_KEY: ${{ secrets.MANIFOLD_API_KEY }}
-          DRY_RUN: "1"
+          DRY_RUN: "1" # change to "0" when ready for live orders
           PYTHONUNBUFFERED: "1"
           SCAN_LIMIT: "1000"
           MAX_ACTIVE_MARKETS: "20"
@@ -60,9 +58,9 @@ jobs:
           MAX_WHALE_VOL_SHARE: "0.65"
           MAX_SINGLE_BET_JUMP: "0.025"
           MIN_MARKET_AGE_HOURS: "48.0"
-          STALL_LOOKBACK_HOURS: "48"
+          STALL_LOOKBACK_HOURS: "48.0"
           MIN_LIQUIDITY: "1500.0"
-          MAX_LIQUIDITY: "25000.0"
+          MAX_LIQUIDITY: "12000.0"
           MIN_PROB: "0.25"
           MAX_PROB: "0.75"
           MIN_CLOSE_DAYS: "7.0"
