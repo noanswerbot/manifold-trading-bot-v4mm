@@ -32,7 +32,7 @@ jobs:
           MANIFOLD_API_KEY: ${{ secrets.MANIFOLD_API_KEY }}
           DRY_RUN: "0"
           PYTHONUNBUFFERED: "1"
-          SCAN_LIMIT: "1500"
+          SCAN_LIMIT: "1000"
           MAX_ACTIVE_MARKETS: "28"
           MAX_BET_MANA: "13.3"
           MM_MAX_ORDER_AMOUNT: "14.3"
@@ -54,7 +54,7 @@ jobs:
           TOXIC_CB_THRESHOLD_PCT: "15.0"
           TOXIC_CB_MIN_FILLS: "3"
           TOXIC_CB_WIDEN: "0.015"
-          MAX_BETS_1H: "6"
+          MAX_BETS_1H: "15"
           MAX_WHALE_VOL_SHARE: "0.65"
           MAX_SINGLE_BET_JUMP: "0.025"
           MIN_MARKET_AGE_HOURS: "48.0"
