@@ -56,7 +56,7 @@ jobs:
           TOXIC_CB_WIDEN: "0.015"
           MAX_BETS_1H: "15"
           MAX_WHALE_VOL_SHARE: "0.65"
-          MAX_SINGLE_BET_JUMP: "0.025"
+          MAX_SINGLE_BET_JUMP: "0.020"
           MIN_MARKET_AGE_HOURS: "48.0"
           STALL_LOOKBACK_HOURS: "48.0"
           MIN_LIQUIDITY: "1500.0"
